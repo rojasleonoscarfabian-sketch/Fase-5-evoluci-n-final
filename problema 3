@@ -1,0 +1,45 @@
+
+
+'''Oscar Fabian Rojas Leon'''
+'''problema 3'''
+'''grupo:213022_457'''
+
+
+
+# PROBLEMA: CONTROL DE INVENTARIO Y REABASTECIMIENTO
+
+
+
+# Crear matriz con 5 articulos
+inventario = [
+    [101, "Arroz", 10, 20],
+    [102, "Azucar", 25, 15],
+    [103, "Aceite", 5, 12],
+    [104, "Leche", 8, 18],
+    [105, "Cafe", 30, 20]
+]
+
+# Funcion para calcular la cantidad a pedir
+def calcular_pedido(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    else:
+        return 0
+
+# Recorrer la matriz y mostrar resultados
+print("SISTEMA DE REABASTECIMIENTO")
+print("---------------------------")
+
+for articulo in inventario:
+    codigo = articulo[0]
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+
+    cantidad = calcular_pedido(stock_actual, stock_minimo)
+
+    print("Articulo:", nombre)
+    print("Cantidad a solicitar:", cantidad)
+    print("---------------------------")
+
+print("Proceso terminado.")
